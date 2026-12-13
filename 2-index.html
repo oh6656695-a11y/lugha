@@ -1,0 +1,2338 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كالِش — لغة من اختراع محمد</title>
+<meta name="description" content="كالِش (Kalish): لغة كاملة بحروف جديدة، قواعد في صفحة واحدة، وقاموس يزيد عن ٢٥٠ كلمة. اتعلّمها واكتب اسمك بحروفها.">
+<meta name="theme-color" content="#071e17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f3529'/%3E%3Cg fill='none' stroke='%233ddc97' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28,22 V82 M74,22 L30,54 L76,82'/%3E%3C/g%3E%3C/svg%3E">
+<style>:root{
+  --bg:#071e17; --bg2:#0a2a20; --card:#0f3529; --card2:#123f30; --line:#1d5a45;
+  --ink:#eaf6ef; --muted:#93bdab; --accent:#3ddc97; --accent2:#f0c469; --danger:#e8785f;
+  --r:16px; --max:760px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:
+    radial-gradient(900px 500px at 80% -10%, #12432f 0%, transparent 60%),
+    radial-gradient(700px 400px at 0% 0%, #0d3a2a 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Noto Kufi Arabic","Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  line-height:1.7; font-size:16px;
+  padding-bottom:40px;
+}
+a{color:var(--accent); text-decoration:none}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 16px}
+
+/* header */
+header.top{position:sticky; top:0; z-index:20; backdrop-filter:blur(12px);
+  background:linear-gradient(180deg, rgba(7,30,23,.96), rgba(7,30,23,.82));
+  border-bottom:1px solid var(--line)}
+.topbar{display:flex; align-items:center; gap:10px; padding:10px 16px; max-width:var(--max); margin:0 auto}
+.logo{display:flex; align-items:center; gap:9px; min-width:0}
+.logo .mark{width:38px; height:38px; border-radius:11px; background:var(--card2);
+  border:1px solid var(--line); display:grid; place-items:center; color:var(--accent)}
+.logo .mark svg{width:26px; height:26px}
+.logo b{font-size:17px; letter-spacing:.2px}
+.logo span{display:block; font-size:11px; color:var(--muted); margin-top:-4px}
+nav.tabs{display:flex; gap:6px; overflow-x:auto; padding:0 16px 10px; max-width:var(--max);
+  margin:0 auto; scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto; padding:7px 13px; border-radius:999px; font-size:13.5px;
+  color:var(--muted); border:1px solid transparent; white-space:nowrap}
+nav.tabs a.on{background:var(--card2); color:var(--ink); border-color:var(--line)}
+
+/* generic */
+section.page{display:none; padding-top:18px}
+section.page.on{display:block}
+h1{font-size:26px; line-height:1.35; margin:6px 0 10px}
+h2{font-size:19px; margin:26px 0 10px}
+h3{font-size:16px; margin:0 0 6px; color:var(--accent)}
+p{margin:0 0 12px; color:#d8ece2}
+.lead{color:var(--muted); font-size:15px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px 15px; margin:0 0 12px}
+.card.tight{padding:11px 13px}
+.row{display:flex; gap:10px; align-items:center}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+@media(max-width:420px){.grid3{grid-template-columns:1fr 1fr}}
+.pill{display:inline-block; font-size:11.5px; padding:3px 9px; border-radius:999px;
+  background:#0d2f24; border:1px solid var(--line); color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; direction:ltr; unicode-bidi:isolate}
+.gl{width:100%; height:auto; display:block}
+.word{display:inline-flex; flex-direction:row; align-items:center; gap:2px}
+.word svg{width:26px; height:26px; flex:0 0 auto}
+.word.big svg{width:40px; height:40px}
+button, .btn{
+  font:inherit; font-size:14px; color:var(--ink); background:var(--card2);
+  border:1px solid var(--line); border-radius:12px; padding:9px 14px; cursor:pointer;
+}
+button.primary{background:linear-gradient(180deg,#3ddc97,#25b87b); color:#06231a; border:0; font-weight:700}
+button.icon{padding:6px 9px; border-radius:10px; line-height:1}
+button:active{transform:translateY(1px)}
+input[type=text], textarea{
+  font:inherit; width:100%; color:var(--ink); background:#0a251c; border:1px solid var(--line);
+  border-radius:12px; padding:11px 12px; outline:none;
+}
+input[type=text]:focus, textarea:focus{border-color:var(--accent)}
+::placeholder{color:#5f8b78}
+.note{font-size:13px; color:var(--muted)}
+.divider{height:1px; background:var(--line); margin:18px 0}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#124434,#0c2d23); border:1px solid var(--line);
+  border-radius:22px; padding:20px 18px; margin-top:6px; position:relative; overflow:hidden}
+.hero .script{color:var(--accent); margin-bottom:8px; display:flex; gap:3px; flex-wrap:wrap}
+.hero .script svg{width:44px; height:44px}
+.hero h1{margin:0 0 6px}
+.hero p{margin:0 0 14px; color:#cfe8dc}
+.stats{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.stat{background:#0b2a20; border:1px solid var(--line); border-radius:12px; padding:7px 11px; font-size:12.5px; color:var(--muted)}
+.stat b{color:var(--accent); font-size:14px}
+
+/* alphabet */
+.alpha{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media(min-width:560px){.alpha{grid-template-columns:1fr 1fr 1fr}}
+.lg{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 10px; text-align:center}
+.lg .big{color:var(--accent); padding:2px 10px 6px}
+.lg .big svg{width:56px; height:56px; margin:0 auto}
+.lg .nm{font-weight:700; font-size:14px; direction:ltr}
+.lg .sd{font-size:11.5px; color:var(--muted); min-height:32px; line-height:1.4}
+.lg .ex{border-top:1px solid var(--line); margin-top:8px; padding-top:8px; font-size:12px; color:#cfe8dc}
+.lg .ex .w{display:flex; justify-content:center; margin-bottom:4px}
+.lg .ex .w svg{width:20px; height:20px}
+
+/* lexicon */
+.searchbar{position:sticky; top:96px; z-index:10; background:var(--bg); padding:6px 0 8px}
+.chips{display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto; font-size:12.5px; padding:6px 11px; border-radius:999px; color:var(--muted)}
+.chips button.on{background:var(--accent); color:#06231a; border-color:transparent; font-weight:700}
+.lexrow{display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid var(--line);
+  border-radius:12px; margin-bottom:7px; background:var(--card)}
+.lexrow .scr{flex:0 0 auto; display:flex; color:var(--accent)}
+.lexrow .scr svg{width:22px; height:22px}
+.lexrow .lt{font-weight:700; direction:ltr; font-size:14px; min-width:74px}
+.lexrow .ar{color:#d8ece2; font-size:14px; margin-inline-start:auto; text-align:left}
+.lexrow .cat{font-size:10.5px; color:#5f8b78}
+
+/* phrases */
+.ph{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-bottom:10px}
+.ph .scr{color:var(--accent); display:flex; flex-wrap:wrap; gap:2px; margin-bottom:6px}
+.ph .scr svg{width:24px; height:24px}
+.ph .lat{font-size:15px; font-weight:700; direction:ltr; text-align:right}
+.ph .ar{color:#d8ece2}
+.ph .say{font-size:12.5px; color:var(--muted)}
+.ph .tools{display:flex; gap:8px; margin-top:8px}
+
+/* writer */
+.out{background:#0a251c; border:1px dashed var(--line); border-radius:14px; padding:16px 12px; min-height:96px;
+  display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-start; align-items:center}
+.out svg{width:38px; height:38px; color:var(--accent)}
+.out .empty{color:#5f8b78; font-size:14px}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 12px; font-size:13.5px}
+.kv div:nth-child(odd){color:var(--muted)}
+table.rule{width:100%; border-collapse:collapse; font-size:13.5px}
+table.rule td, table.rule th{border-bottom:1px solid var(--line); padding:7px 4px; text-align:right}
+table.rule th{color:var(--muted); font-weight:600; font-size:12.5px}
+footer{color:#5f8b78; font-size:12px; text-align:center; padding:26px 16px 10px}
+
+/* grammar examples */
+.exline{background:#0a251c; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:8px 0}
+.exline .scr{color:var(--accent); display:flex; flex-wrap:wrap; gap:2px; margin-bottom:6px}
+.exline .scr svg{width:22px; height:22px}
+.exline .lat{font-size:14px; font-weight:700}
+.exline .ar{font-size:13px; color:var(--muted)}
+
+/* spacing polish */
+.sentence .word{margin-inline-start:7px}
+.ph .scr svg{width:26px; height:26px}
+.lexrow .scr svg{width:24px; height:24px}
+.out .sentence .word{margin-inline-start:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topbar">
+    <div class="logo">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M28,22 V82 M74,22 L30,54 L76,82"/></svg></span>
+      <div><b id="brandName">كالِش</b><span id="brandLatin">Kalish</span></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a href="#home" class="on">الرئيسية</a>
+    <a href="#alphabet">الحروف</a>
+    <a href="#grammar">القواعد</a>
+    <a href="#lexicon">القاموس</a>
+    <a href="#phrases">جمل</a>
+    <a href="#writer">اكتب اسمك</a>
+    <a href="#about">عن اللغة</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="page on" id="page-home">
+    <div class="hero">
+      <div class="script" id="heroWord"></div>
+      <h1>كالِش — لغة كاملة من اختراع محمد</h1>
+      <p>٢٥ حرف جداد، قواعد تتعلمها في صفحة واحدة، وقاموس يزيد عن ٢٥٠ كلمة. الكلمة «كالِش» نفسها معناها <b>الطريق</b>.</p>
+      <div class="row" style="flex-wrap:wrap">
+        <a class="btn primary" href="#alphabet" style="text-decoration:none">ابدأ بالحروف</a>
+        <a class="btn" href="#phrases" style="text-decoration:none">جمل تقولها النهاردة</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>25</b> حرف</div>
+        <div class="stat"><b id="statWords">250</b> كلمة</div>
+        <div class="stat"><b>30</b> جملة</div>
+        <div class="stat"><b>1</b> صفحة قواعد</div>
+      </div>
+    </div>
+
+    <h2>ليه كالِش سهلة؟</h2>
+    <div class="card">
+      <h3>كل حرف = صوت واحد</h3>
+      <p>مفيش حرف بيطلع صوتين، ومفيش صوت ليه أكتر من حرف. تسمع الكلمة، تكتبها.</p>
+    </div>
+    <div class="card">
+      <h3>مفيش استثناءات</h3>
+      <p>الجمع دايماً <span class="mono">-en</span>، والملكية دايماً <span class="mono">de</span>، والنفي دايماً <span class="mono">la</span> قبل الفعل. مفيش شواذ تحفظها.</p>
+    </div>
+    <div class="card">
+      <h3>أصوات عربية</h3>
+      <p>كل أصوات كالِش موجودة في العربي، فمش هتلاقي صوت صعب تنطقه.</p>
+    </div>
+
+    <h2>جرّب حالاً</h2>
+    <div class="card">
+      <p style="margin-bottom:8px">اكتب اسمك وشوفه بحروف كالِش:</p>
+      <a class="btn primary" href="#writer" style="text-decoration:none">افتح أداة الكتابة</a>
+    </div>
+  </section>
+
+  <!-- ================= ALPHABET ================= -->
+  <section class="page" id="page-alphabet">
+    <h1>الحروف</h1>
+    <p class="lead">٢٥ حرف: ٢٠ ساكن و٥ متحركات. الكتابة من اليمين للشمال. المتحركات بتتكتب زي السواكن، فالكلمة بتتقرا زي ما هي مكتوبة.</p>
+    <div class="alpha" id="alphabetGrid"></div>
+
+    <h2>المتحركات الخمسة</h2>
+    <div class="card">
+      <p>المتحركات كلها نفس العمود مع علامة على شماله: نقطة فوق = <span class="mono">a</span>، نقطة في النص = <span class="mono">e</span>، نقطة تحت = <span class="mono">i</span>، دايرة فوق = <span class="mono">o</span>، دايرة تحت = <span class="mono">u</span>.</p>
+      <p class="note">الفرق بين النقطة والدايرة مهم: النقطة صوت قصير مفتوح، والدايرة صوت مدوّر.</p>
+    </div>
+
+    <h2>قواعد النطق</h2>
+    <div class="card">
+      <p>المقطع في كالِش <span class="mono">(ساكن) + متحرك + (ساكن)</span>. يعني مفيش كلمة تبدأ بساكنين ورا بعض، ومفيش كلمة تنتهي بساكنين.</p>
+      <p>النبرة بتيجي على المقطع اللي قبل الأخير: <span class="mono">ka-LISH</span>، <span class="mono">ma-DRAS</span>.</p>
+    </div>
+  </section>
+
+  <!-- ================= GRAMMAR ================= -->
+  <section class="page" id="page-grammar">
+    <h1>القواعد في صفحة واحدة</h1>
+    <p class="lead">كل اللي محتاجه عشان تتكلم كالِش. مفيش صفحة تانية.</p>
+
+    <div class="card">
+      <h3>١. ترتيب الجملة</h3>
+      <p>فاعل ← فعل ← مفعول، زي الإنجليزي.</p>
+      <div class="exline" data-lat="mi heba Kalish" data-ar="أنا بحب كالِش"></div>
+    </div>
+
+    <div class="card">
+      <h3>٢. مفيش «ال» ومفيش مذكر ومؤنث</h3>
+      <p><span class="mono">bet</span> معناها «بيت» أو «البيت» حسب الجملة. ومفيش فرق بين المذكر والمؤنث في الاسم ولا في الصفة ولا في الفعل.</p>
+    </div>
+
+    <div class="card">
+      <h3>٣. الجمع</h3>
+      <p>زوّد <span class="mono">-n</span> لو الكلمة بتخلص بمتحرك، و<span class="mono">-en</span> لو بتخلص بساكن.</p>
+      <table class="rule">
+        <tr><th>مفرد</th><th>جمع</th><th>المعنى</th></tr>
+        <tr><td class="mono">bet</td><td class="mono">beten</td><td>بيت / بيوت</td></tr>
+        <tr><td class="mono">maya</td><td class="mono">mayan</td><td>مية</td></tr>
+        <tr><td class="mono">ketab</td><td class="mono">ketaben</td><td>كتاب / كتب</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>٤. الملكية بـ de</h3>
+      <p>الحاجة الأول، وبعدها <span class="mono">de</span>، وبعدها صاحبها.</p>
+      <div class="exline" data-lat="bet de mi" data-ar="بيتي"></div>
+      <div class="exline" data-lat="bet de Mohamed" data-ar="بيت محمد"></div>
+    </div>
+
+    <div class="card">
+      <h3>٥. الصفة بعد الاسم</h3>
+      <p>زي العربي بالظبط، ومفيش مطابقة.</p>
+      <div class="exline" data-lat="bet kalo" data-ar="بيت كبير"></div>
+      <div class="exline" data-lat="maya barid" data-ar="مية باردة"></div>
+    </div>
+
+    <div class="card">
+      <h3>٦. الأفعال والزمن</h3>
+      <p>الفعل شكله واحد مع كل الضمائر. الزمن بيجي بأداة قبل الفعل:</p>
+      <table class="rule">
+        <tr><th>الأداة</th><th>الزمن</th><th>مثال</th></tr>
+        <tr><td class="mono">—</td><td>حاضر</td><td class="mono">mi kasa</td></tr>
+        <tr><td class="mono">sha</td><td>ماضي</td><td class="mono">mi sha kasa</td></tr>
+        <tr><td class="mono">bo</td><td>مستقبل</td><td class="mono">mi bo kasa</td></tr>
+        <tr><td class="mono">ya</td><td>بيحصل دلوقتي</td><td class="mono">mi ya kasa</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px">المعنى: أنا بكتب / أنا كتبت / أنا هكتب / أنا بكتب دلوقتي.</p>
+    </div>
+
+    <div class="card">
+      <h3>٧. النفي</h3>
+      <p><span class="mono">la</span> قبل الفعل على طول (وبعد أداة الزمن لو موجودة).</p>
+      <div class="exline" data-lat="mi la faham" data-ar="أنا مش فاهم"></div>
+      <div class="exline" data-lat="mi sha la sara" data-ar="أنا ماروحتش"></div>
+    </div>
+
+    <div class="card">
+      <h3>٨. السؤال</h3>
+      <p>حط <span class="mono">he</span> في أول الجملة، والباقي زي ما هو.</p>
+      <div class="exline" data-lat="he tu kalam Kalish?" data-ar="هل تتكلم كالِش؟"></div>
+    </div>
+
+    <div class="card">
+      <h3>٩. أدوات الاستفهام</h3>
+      <p>أداة الاستفهام بتقف مكان الإجابة، مش في الأول.</p>
+      <table class="rule">
+        <tr><th>الأداة</th><th>المعنى</th><th>مثال</th></tr>
+        <tr><td class="mono">ka</td><td>إيه</td><td class="mono">ka sa?</td></tr>
+        <tr><td class="mono">ku</td><td>مين</td><td class="mono">ku sa?</td></tr>
+        <tr><td class="mono">ko</td><td>فين</td><td class="mono">tu sara ko?</td></tr>
+        <tr><td class="mono">ke</td><td>إمتى</td><td class="mono">tu bo sara ke?</td></tr>
+        <tr><td class="mono">ki</td><td>إزاي</td><td class="mono">ki tu amal sa?</td></tr>
+        <tr><td class="mono">kua</td><td>ليه</td><td class="mono">kua tu dahak?</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>١٠. فعل الكينونة es</h3>
+      <p>في الحاضر ممكن تستغنى عنه: <span class="mono">sa bet</span> = ده بيت. لو حبيت توضّح استخدم <span class="mono">es</span>: <span class="mono">sa es bet</span>.</p>
+    </div>
+
+    <div class="card">
+      <h3>١١. المقارنة</h3>
+      <p>الصفة زي ما هي + <span class="mono">ba</span> (من).</p>
+      <div class="exline" data-lat="sa bet kalo ba sa bet" data-ar="البيت ده أكبر من البيت ده"></div>
+      <p class="note">أكبر من الكل: <span class="mono">kalo ba kol</span>.</p>
+    </div>
+
+    <div class="card">
+      <h3>١٢. الأمر</h3>
+      <p>الفعل لوحده من غير فاعل.</p>
+      <div class="exline" data-lat="sara!" data-ar="روح!"></div>
+      <div class="exline" data-lat="barkan, ata maya" data-ar="لو سمحت، إديني مية"></div>
+    </div>
+
+    <div class="card">
+      <h3>١٣. الضمائر</h3>
+      <table class="rule">
+        <tr><th>كالِش</th><th>المعنى</th><th>كالِش</th><th>المعنى</th></tr>
+        <tr><td class="mono">mi</td><td>أنا</td><td class="mono">nu</td><td>نحن</td></tr>
+        <tr><td class="mono">tu</td><td>أنت</td><td class="mono">tun</td><td>أنتم</td></tr>
+        <tr><td class="mono">so</td><td>هو</td><td class="mono">sun</td><td>هم</td></tr>
+        <tr><td class="mono">se</td><td>هي</td><td class="mono">sa</td><td>هذا</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>١٤. الأرقام</h3>
+      <p>١ <span class="mono">an</span> · ٢ <span class="mono">do</span> · ٣ <span class="mono">tre</span> · ٤ <span class="mono">kat</span> · ٥ <span class="mono">kan</span> · ٦ <span class="mono">ses</span> · ٧ <span class="mono">sek</span> · ٨ <span class="mono">ok</span> · ٩ <span class="mono">non</span> · ١٠ <span class="mono">deka</span> · ٢٠ <span class="mono">dodeka</span> · ١٠٠ <span class="mono">sent</span> · ١٠٠٠ <span class="mono">mil</span></p>
+      <p class="note">١١ = <span class="mono">deka-an</span>، ٢٥ = <span class="mono">dodeka-kan</span>، ٢٠٠ = <span class="mono">do-sent</span>.</p>
+    </div>
+  </section>
+
+  <!-- ================= LEXICON ================= -->
+  <section class="page" id="page-lexicon">
+    <h1>القاموس</h1>
+    <p class="lead">اكتب عربي أو كالِش في البحث. دوس 🔊 تسمع النطق.</p>
+    <div class="searchbar">
+      <input type="text" id="lexSearch" placeholder="ابحث… مثل: مية، bet، طريق" autocomplete="off">
+      <div class="chips" id="lexChips"></div>
+      <div class="note" id="lexCount"></div>
+    </div>
+    <div id="lexList"></div>
+  </section>
+
+  <!-- ================= PHRASES ================= -->
+  <section class="page" id="page-phrases">
+    <h1>٣٠ جملة تقولها من أول يوم</h1>
+    <p class="lead">كل جملة مكتوبة بحروف كالِش، وتحتها اللاتيني، وتحتها المعنى، ونطقها بالعربي.</p>
+    <div id="phraseList"></div>
+  </section>
+
+  <!-- ================= WRITER ================= -->
+  <section class="page" id="page-writer">
+    <h1>اكتب اسمك بحروف كالِش</h1>
+    <p class="lead">اكتب الاسم بالعربي أو باللاتيني، وهيتحول لحروف كالِش على طول.</p>
+    <div class="card">
+      <input type="text" id="writerInput" placeholder="محمد" autocomplete="off" style="margin-bottom:10px">
+      <div class="out" id="writerOut"><span class="empty">اكتب اسمك هنا…</span></div>
+      <p class="note" style="margin-top:10px">باللاتيني: <span class="mono" id="writerLatin"></span></p>
+      <div class="row" style="gap:8px; flex-wrap:wrap">
+        <button class="btn" data-example="محمد">محمد</button>
+        <button class="btn" data-example="مريم">مريم</button>
+        <button class="btn" data-example="القاهرة">القاهرة</button>
+        <button class="btn" data-example="أحمد">أحمد</button>
+      </div>
+    </div>
+    <h2>إزاي بنكتب العربي بحروف كالِش</h2>
+    <div class="card">
+      <table class="rule">
+        <tr><th>الحرف العربي</th><th>يتكتب في كالِش</th><th>مثال</th></tr>
+        <tr><td>س، ص</td><td class="mono">s</td><td class="mono">saha</td></tr>
+        <tr><td>ت، ط</td><td class="mono">t</td><td class="mono">tarabez</td></tr>
+        <tr><td>د، ض</td><td class="mono">d</td><td class="mono">daif</td></tr>
+        <tr><td>ز، ذ، ظ</td><td class="mono">z</td><td class="mono">zayt</td></tr>
+        <tr><td>أ، ع</td><td class="mono">a</td><td class="mono">akal</td></tr>
+        <tr><td>ج</td><td class="mono">g</td><td class="mono">gamal</td></tr>
+        <tr><td>و، ي</td><td class="mono">w / y</td><td class="mono">wede</td></tr>
+        <tr><td>حرفين ساكنين ورا بعض</td><td class="mono">a بينهم</td><td class="mono">mahamad</td></tr>
+      </table>
+      <p class="note" style="margin-top:10px">الأسماء بتتكتب زي ما بتتنطق، فممكن الاسم الواحد يتكتب بأكتر من طريقة حسب لهجتك.</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="page" id="page-about">
+    <h1>عن كالِش</h1>
+    <div class="card">
+      <h3>الاسم</h3>
+      <p>«كالِش» معناها <b>الطريق</b>. اختار الاسم صاحب اللغة، وهو أول كلمة في القاموس.</p>
+    </div>
+    <div class="card">
+      <h3>اللغة</h3>
+      <p>كالِش لغة مصنوعة (conlang): ٢٥ حرف، ٢٠ ساكن و٥ متحركات، وقواعد بسيطة بدون استثناءات. أصواتها كلها من العربي عشان تبقى سهلة على اللي بيتكلم عربي، وحروفها جديدة خالص.</p>
+    </div>
+    <div class="card">
+      <h3>ليه تتعلمها</h3>
+      <p>لغة سرية بينك وبين أصحابك، أو لغة مجتمع كامل. تكتب بيها اسمك، وتسيب رسايل محدش يفهمها غير اللي يعرفها.</p>
+    </div>
+    <div class="card">
+      <h3>خطوات أول أسبوع</h3>
+      <p>١. احفظ الـ٢٥ حرف. ٢. اكتب اسمك ١٠ مرات. ٣. خد ١٠ كلمات من القاموس كل يوم. ٤. استخدم ٣ جمل من صفحة الجمل مع صحابك.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div id="footName">كالِش · Kalish</div>
+    <div style="margin-top:6px">صفحة بتشتغل أوفلاين بعد أول تحميل · ٢٥ حرف · ٢٥٠+ كلمة · ٣٠ جملة</div>
+  </footer>
+</main>
+
+<script>window.KALISH = {
+ "name_ar": "كالِش",
+ "name_lat": "Kalish",
+ "letters": [
+  {
+   "lat": "a",
+   "sound": "فتحة قصيرة زي «بَاب»",
+   "example": {
+    "lat": "sa",
+    "ar": "هذا"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M62,20 V84\"/><circle cx=\"28\" cy=\"32\" r=\"9\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+  },
+  {
+   "lat": "e",
+   "sound": "إيه ممالة زي «بِيت»",
+   "example": {
+    "lat": "se",
+    "ar": "هي"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M62,20 V84\"/><circle cx=\"28\" cy=\"52\" r=\"9\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+  },
+  {
+   "lat": "i",
+   "sound": "كسرة زي «مِن»",
+   "example": {
+    "lat": "mi",
+    "ar": "أنا"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M62,20 V84\"/><circle cx=\"28\" cy=\"72\" r=\"9\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+  },
+  {
+   "lat": "o",
+   "sound": "ضمة ممالة زي «نُور»",
+   "example": {
+    "lat": "so",
+    "ar": "هو"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M62,20 V84\"/><circle cx=\"28\" cy=\"32\" r=\"13\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+  },
+  {
+   "lat": "u",
+   "sound": "ضمة زي «تُوت»",
+   "example": {
+    "lat": "tu",
+    "ar": "أنت"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M62,20 V84\"/><circle cx=\"28\" cy=\"72\" r=\"13\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+  },
+  {
+   "lat": "m",
+   "sound": "«م» زي «ماما»",
+   "example": {
+    "lat": "mi",
+    "ar": "أنا"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,84 V48 A24,24 0 0 1 74,48 V84\"/></svg>"
+  },
+  {
+   "lat": "n",
+   "sound": "«ن» زي «نور»",
+   "example": {
+    "lat": "nu",
+    "ar": "نحن"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,84 V48 A24,24 0 0 1 74,48\"/></svg>"
+  },
+  {
+   "lat": "b",
+   "sound": "«ب» زي «باب»",
+   "example": {
+    "lat": "bo",
+    "ar": "أداة المستقبل"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,28 H74 V78 H26 Z\"/></svg>"
+  },
+  {
+   "lat": "t",
+   "sound": "«ت» زي «توت»",
+   "example": {
+    "lat": "tu",
+    "ar": "أنت"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M50,22 L76,80 H24 Z\"/></svg>"
+  },
+  {
+   "lat": "d",
+   "sound": "«د» زي «دار»",
+   "example": {
+    "lat": "do",
+    "ar": "اثنان"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M50,20 L78,52 L50,84 L22,52 Z\"/></svg>"
+  },
+  {
+   "lat": "k",
+   "sound": "«ك» زي «كتاب»",
+   "example": {
+    "lat": "ka",
+    "ar": "ماذا"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M28,22 V82 M74,22 L30,54 L76,82\"/></svg>"
+  },
+  {
+   "lat": "g",
+   "sound": "«ج» المصرية زي «جميل»",
+   "example": {
+    "lat": "gid",
+    "ar": "جيد"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,26 H74 V80\"/></svg>"
+  },
+  {
+   "lat": "q",
+   "sound": "«ق» زي «قال»",
+   "example": {
+    "lat": "suq",
+    "ar": "سوق"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M33,38 A17,17 0 1 1 67,38 A17,17 0 1 1 33,38\"/><path d=\"M67,50 V88\"/></svg>"
+  },
+  {
+   "lat": "f",
+   "sound": "«ف» زي «فيل»",
+   "example": {
+    "lat": "asif",
+    "ar": "آسف"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M24,50 H76 M50,20 V84\"/></svg>"
+  },
+  {
+   "lat": "s",
+   "sound": "«س» زي «سمك»",
+   "example": {
+    "lat": "so",
+    "ar": "هو"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M74,26 C36,26 36,52 50,52 C64,52 64,78 26,78\"/></svg>"
+  },
+  {
+   "lat": "z",
+   "sound": "«ز» زي «زيت»",
+   "example": {
+    "lat": "zawg",
+    "ar": "زوج"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,26 H74 L26,78 H74\"/></svg>"
+  },
+  {
+   "lat": "th",
+   "sound": "«ث» زي «ثوم»",
+   "example": {
+    "lat": "thum",
+    "ar": "ثوم"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M50,33 A19,19 0 1 1 49.9,33\"/></svg>"
+  },
+  {
+   "lat": "sh",
+   "sound": "«ش» زي «شمس»",
+   "example": {
+    "lat": "sha",
+    "ar": "أداة الماضي"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M74,34 C36,34 36,56 50,56 C64,56 64,80 26,80\"/><circle cx=\"50\" cy=\"16\" r=\"9\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+  },
+  {
+   "lat": "kh",
+   "sound": "«خ» زي «خبز»",
+   "example": {
+    "lat": "akha",
+    "ar": "يأخذ"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,84 V48 A24,24 0 0 1 74,48 V84\"/><path d=\"M26,64 H74\"/></svg>"
+  },
+  {
+   "lat": "gh",
+   "sound": "«غ» زي «غيمة»",
+   "example": {
+    "lat": "ghadan",
+    "ar": "غداً"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,84 V48 A24,24 0 0 1 74,48\"/><circle cx=\"50\" cy=\"90\" r=\"9\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+  },
+  {
+   "lat": "h",
+   "sound": "«ه» زي «هنا»",
+   "example": {
+    "lat": "he",
+    "ar": "أداة سؤال"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M28,22 V80 H72 V22\"/></svg>"
+  },
+  {
+   "lat": "l",
+   "sound": "«ل» زي «لمبة»",
+   "example": {
+    "lat": "la",
+    "ar": "لا"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M50,18 V78 H24\"/></svg>"
+  },
+  {
+   "lat": "r",
+   "sound": "«ر» زي «راس»",
+   "example": {
+    "lat": "tre",
+    "ar": "ثلاثة"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M34,82 V26 M34,36 A26,26 0 0 1 76,46\"/></svg>"
+  },
+  {
+   "lat": "w",
+   "sound": "«و» زي «ورد»",
+   "example": {
+    "lat": "wede",
+    "ar": "وداعاً"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22,26 L38,80 L50,44 L62,80 L78,26\"/></svg>"
+  },
+  {
+   "lat": "y",
+   "sound": "«ي» زي «يد»",
+   "example": {
+    "lat": "ye",
+    "ar": "نعم"
+   },
+   "svg": "<svg class=\"gl\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M26,24 L50,54 L74,24 M50,54 V84\"/></svg>"
+  }
+ ],
+ "lex": [
+  {
+   "lat": "kalish",
+   "ar": "الطريق",
+   "cat": "core"
+  },
+  {
+   "lat": "luga",
+   "ar": "لغة",
+   "cat": "core"
+  },
+  {
+   "lat": "kalma",
+   "ar": "كلمة",
+   "cat": "core"
+  },
+  {
+   "lat": "isem",
+   "ar": "اسم",
+   "cat": "core"
+  },
+  {
+   "lat": "raqam",
+   "ar": "رقم",
+   "cat": "core"
+  },
+  {
+   "lat": "mi",
+   "ar": "أنا",
+   "cat": "core"
+  },
+  {
+   "lat": "tu",
+   "ar": "أنت",
+   "cat": "core"
+  },
+  {
+   "lat": "so",
+   "ar": "هو",
+   "cat": "core"
+  },
+  {
+   "lat": "se",
+   "ar": "هي",
+   "cat": "core"
+  },
+  {
+   "lat": "nu",
+   "ar": "نحن",
+   "cat": "core"
+  },
+  {
+   "lat": "tun",
+   "ar": "أنتم",
+   "cat": "core"
+  },
+  {
+   "lat": "sun",
+   "ar": "هم",
+   "cat": "core"
+  },
+  {
+   "lat": "sa",
+   "ar": "هذا",
+   "cat": "core"
+  },
+  {
+   "lat": "si",
+   "ar": "هذه",
+   "cat": "core"
+  },
+  {
+   "lat": "sai",
+   "ar": "هؤلاء",
+   "cat": "core"
+  },
+  {
+   "lat": "ye",
+   "ar": "نعم",
+   "cat": "core"
+  },
+  {
+   "lat": "la",
+   "ar": "لا",
+   "cat": "core"
+  },
+  {
+   "lat": "ka",
+   "ar": "ماذا",
+   "cat": "core"
+  },
+  {
+   "lat": "ku",
+   "ar": "من",
+   "cat": "core"
+  },
+  {
+   "lat": "ko",
+   "ar": "أين",
+   "cat": "core"
+  },
+  {
+   "lat": "ke",
+   "ar": "متى",
+   "cat": "core"
+  },
+  {
+   "lat": "ki",
+   "ar": "كيف",
+   "cat": "core"
+  },
+  {
+   "lat": "kua",
+   "ar": "لماذا",
+   "cat": "core"
+  },
+  {
+   "lat": "salo",
+   "ar": "أهلاً",
+   "cat": "greet"
+  },
+  {
+   "lat": "suba",
+   "ar": "صباح الخير",
+   "cat": "greet"
+  },
+  {
+   "lat": "noha",
+   "ar": "مساء الخير",
+   "cat": "greet"
+  },
+  {
+   "lat": "wede",
+   "ar": "وداعاً",
+   "cat": "greet"
+  },
+  {
+   "lat": "shukra",
+   "ar": "شكراً",
+   "cat": "greet"
+  },
+  {
+   "lat": "barkan",
+   "ar": "من فضلك",
+   "cat": "greet"
+  },
+  {
+   "lat": "kanto",
+   "ar": "عفواً",
+   "cat": "greet"
+  },
+  {
+   "lat": "salam",
+   "ar": "سلام",
+   "cat": "greet"
+  },
+  {
+   "lat": "asif",
+   "ar": "آسف",
+   "cat": "greet"
+  },
+  {
+   "lat": "an",
+   "ar": "واحد",
+   "cat": "num"
+  },
+  {
+   "lat": "do",
+   "ar": "اثنان",
+   "cat": "num"
+  },
+  {
+   "lat": "tre",
+   "ar": "ثلاثة",
+   "cat": "num"
+  },
+  {
+   "lat": "kat",
+   "ar": "أربعة",
+   "cat": "num"
+  },
+  {
+   "lat": "kan",
+   "ar": "خمسة",
+   "cat": "num"
+  },
+  {
+   "lat": "ses",
+   "ar": "ستة",
+   "cat": "num"
+  },
+  {
+   "lat": "sek",
+   "ar": "سبعة",
+   "cat": "num"
+  },
+  {
+   "lat": "ok",
+   "ar": "ثمانية",
+   "cat": "num"
+  },
+  {
+   "lat": "non",
+   "ar": "تسعة",
+   "cat": "num"
+  },
+  {
+   "lat": "deka",
+   "ar": "عشرة",
+   "cat": "num"
+  },
+  {
+   "lat": "dodeka",
+   "ar": "عشرون",
+   "cat": "num"
+  },
+  {
+   "lat": "sent",
+   "ar": "مئة",
+   "cat": "num"
+  },
+  {
+   "lat": "mil",
+   "ar": "ألف",
+   "cat": "num"
+  },
+  {
+   "lat": "mama",
+   "ar": "أم",
+   "cat": "family"
+  },
+  {
+   "lat": "baba",
+   "ar": "أب",
+   "cat": "family"
+  },
+  {
+   "lat": "bray",
+   "ar": "أخ",
+   "cat": "family"
+  },
+  {
+   "lat": "swar",
+   "ar": "أخت",
+   "cat": "family"
+  },
+  {
+   "lat": "seta",
+   "ar": "جدة",
+   "cat": "family"
+  },
+  {
+   "lat": "dede",
+   "ar": "جد",
+   "cat": "family"
+  },
+  {
+   "lat": "walad",
+   "ar": "ولد",
+   "cat": "family"
+  },
+  {
+   "lat": "bent",
+   "ar": "بنت",
+   "cat": "family"
+  },
+  {
+   "lat": "zawg",
+   "ar": "زوج",
+   "cat": "family"
+  },
+  {
+   "lat": "mara",
+   "ar": "زوجة",
+   "cat": "family"
+  },
+  {
+   "lat": "ayal",
+   "ar": "عائلة",
+   "cat": "family"
+  },
+  {
+   "lat": "sadik",
+   "ar": "صديق",
+   "cat": "family"
+  },
+  {
+   "lat": "akal",
+   "ar": "يأكل",
+   "cat": "verb"
+  },
+  {
+   "lat": "akla",
+   "ar": "أكل",
+   "cat": "food"
+  },
+  {
+   "lat": "maya",
+   "ar": "ماء",
+   "cat": "food"
+  },
+  {
+   "lat": "hobz",
+   "ar": "خبز",
+   "cat": "food"
+  },
+  {
+   "lat": "reza",
+   "ar": "أرز",
+   "cat": "food"
+  },
+  {
+   "lat": "laham",
+   "ar": "لحم",
+   "cat": "food"
+  },
+  {
+   "lat": "samak",
+   "ar": "سمك",
+   "cat": "food"
+  },
+  {
+   "lat": "beyda",
+   "ar": "بيض",
+   "cat": "food"
+  },
+  {
+   "lat": "halib",
+   "ar": "لبن",
+   "cat": "food"
+  },
+  {
+   "lat": "shay",
+   "ar": "شاي",
+   "cat": "food"
+  },
+  {
+   "lat": "kahwa",
+   "ar": "قهوة",
+   "cat": "food"
+  },
+  {
+   "lat": "sokar",
+   "ar": "سكر",
+   "cat": "food"
+  },
+  {
+   "lat": "melh",
+   "ar": "ملح",
+   "cat": "food"
+  },
+  {
+   "lat": "tamr",
+   "ar": "تمر",
+   "cat": "food"
+  },
+  {
+   "lat": "fakha",
+   "ar": "فاكهة",
+   "cat": "food"
+  },
+  {
+   "lat": "khodra",
+   "ar": "خضار",
+   "cat": "food"
+  },
+  {
+   "lat": "zayt",
+   "ar": "زيت",
+   "cat": "food"
+  },
+  {
+   "lat": "shorba",
+   "ar": "شوربة",
+   "cat": "food"
+  },
+  {
+   "lat": "halwa",
+   "ar": "حلوى",
+   "cat": "food"
+  },
+  {
+   "lat": "thum",
+   "ar": "ثوم",
+   "cat": "food"
+  },
+  {
+   "lat": "thalg",
+   "ar": "تلج",
+   "cat": "nature"
+  },
+  {
+   "lat": "yom",
+   "ar": "يوم",
+   "cat": "time"
+  },
+  {
+   "lat": "leyla",
+   "ar": "ليلة",
+   "cat": "time"
+  },
+  {
+   "lat": "subah",
+   "ar": "صباح",
+   "cat": "time"
+  },
+  {
+   "lat": "masa",
+   "ar": "مساء",
+   "cat": "time"
+  },
+  {
+   "lat": "saha",
+   "ar": "ساعة (وقت)",
+   "cat": "time"
+  },
+  {
+   "lat": "daqiqa",
+   "ar": "دقيقة",
+   "cat": "time"
+  },
+  {
+   "lat": "sana",
+   "ar": "سنة",
+   "cat": "time"
+  },
+  {
+   "lat": "shahr",
+   "ar": "شهر",
+   "cat": "time"
+  },
+  {
+   "lat": "sebua",
+   "ar": "أسبوع",
+   "cat": "time"
+  },
+  {
+   "lat": "ams",
+   "ar": "أمس",
+   "cat": "time"
+  },
+  {
+   "lat": "ghadan",
+   "ar": "غداً",
+   "cat": "time"
+  },
+  {
+   "lat": "halia",
+   "ar": "الآن",
+   "cat": "time"
+  },
+  {
+   "lat": "baad",
+   "ar": "بعد",
+   "cat": "time"
+  },
+  {
+   "lat": "qabl",
+   "ar": "قبل",
+   "cat": "time"
+  },
+  {
+   "lat": "waqt",
+   "ar": "وقت",
+   "cat": "time"
+  },
+  {
+   "lat": "fagar",
+   "ar": "فجر",
+   "cat": "time"
+  },
+  {
+   "lat": "nohar",
+   "ar": "ظهر",
+   "cat": "time"
+  },
+  {
+   "lat": "maghreb",
+   "ar": "مغرب",
+   "cat": "time"
+  },
+  {
+   "lat": "yoman",
+   "ar": "الأحد",
+   "cat": "time"
+  },
+  {
+   "lat": "yomdo",
+   "ar": "الاثنين",
+   "cat": "time"
+  },
+  {
+   "lat": "yomtor",
+   "ar": "الثلاثاء",
+   "cat": "time"
+  },
+  {
+   "lat": "yomkat",
+   "ar": "الأربعاء",
+   "cat": "time"
+  },
+  {
+   "lat": "yomkan",
+   "ar": "الخميس",
+   "cat": "time"
+  },
+  {
+   "lat": "yomses",
+   "ar": "الجمعة",
+   "cat": "time"
+  },
+  {
+   "lat": "yomsek",
+   "ar": "السبت",
+   "cat": "time"
+  },
+  {
+   "lat": "shaba",
+   "ar": "يشرب",
+   "cat": "verb"
+  },
+  {
+   "lat": "sara",
+   "ar": "يذهب",
+   "cat": "verb"
+  },
+  {
+   "lat": "kasha",
+   "ar": "يمشي",
+   "cat": "verb"
+  },
+  {
+   "lat": "barka",
+   "ar": "يجري",
+   "cat": "verb"
+  },
+  {
+   "lat": "noma",
+   "ar": "ينام",
+   "cat": "verb"
+  },
+  {
+   "lat": "faka",
+   "ar": "يستيقظ",
+   "cat": "verb"
+  },
+  {
+   "lat": "amal",
+   "ar": "يعمل",
+   "cat": "verb"
+  },
+  {
+   "lat": "laba",
+   "ar": "يلعب",
+   "cat": "verb"
+  },
+  {
+   "lat": "qara",
+   "ar": "يقرأ",
+   "cat": "verb"
+  },
+  {
+   "lat": "kasa",
+   "ar": "يكتب",
+   "cat": "verb"
+  },
+  {
+   "lat": "kala",
+   "ar": "يقول",
+   "cat": "verb"
+  },
+  {
+   "lat": "kalam",
+   "ar": "يتكلم",
+   "cat": "verb"
+  },
+  {
+   "lat": "sama",
+   "ar": "يسمع",
+   "cat": "verb"
+  },
+  {
+   "lat": "saba",
+   "ar": "يرى",
+   "cat": "verb"
+  },
+  {
+   "lat": "aref",
+   "ar": "يعرف",
+   "cat": "verb"
+  },
+  {
+   "lat": "faham",
+   "ar": "يفهم",
+   "cat": "verb"
+  },
+  {
+   "lat": "heba",
+   "ar": "يحب",
+   "cat": "verb"
+  },
+  {
+   "lat": "rida",
+   "ar": "يريد",
+   "cat": "verb"
+  },
+  {
+   "lat": "haga",
+   "ar": "يحتاج",
+   "cat": "verb"
+  },
+  {
+   "lat": "ata",
+   "ar": "يعطي",
+   "cat": "verb"
+  },
+  {
+   "lat": "akha",
+   "ar": "يأخذ",
+   "cat": "verb"
+  },
+  {
+   "lat": "fata",
+   "ar": "يفتح",
+   "cat": "verb"
+  },
+  {
+   "lat": "qafal",
+   "ar": "يقفل",
+   "cat": "verb"
+  },
+  {
+   "lat": "shatra",
+   "ar": "يشتري",
+   "cat": "verb"
+  },
+  {
+   "lat": "baya",
+   "ar": "يبيع",
+   "cat": "verb"
+  },
+  {
+   "lat": "dafa",
+   "ar": "يدفع",
+   "cat": "verb"
+  },
+  {
+   "lat": "tabakh",
+   "ar": "يطبخ",
+   "cat": "verb"
+  },
+  {
+   "lat": "ghasal",
+   "ar": "يغسل",
+   "cat": "verb"
+  },
+  {
+   "lat": "galsa",
+   "ar": "يجلس",
+   "cat": "verb"
+  },
+  {
+   "lat": "waqaf",
+   "ar": "يقف",
+   "cat": "verb"
+  },
+  {
+   "lat": "safer",
+   "ar": "يسافر",
+   "cat": "verb"
+  },
+  {
+   "lat": "raga",
+   "ar": "يعود",
+   "cat": "verb"
+  },
+  {
+   "lat": "bada",
+   "ar": "يبدأ",
+   "cat": "verb"
+  },
+  {
+   "lat": "khala",
+   "ar": "ينتهي",
+   "cat": "verb"
+  },
+  {
+   "lat": "sabar",
+   "ar": "ينتظر",
+   "cat": "verb"
+  },
+  {
+   "lat": "saal",
+   "ar": "يسأل",
+   "cat": "verb"
+  },
+  {
+   "lat": "gawab",
+   "ar": "يجيب",
+   "cat": "verb"
+  },
+  {
+   "lat": "fikar",
+   "ar": "يفكر",
+   "cat": "verb"
+  },
+  {
+   "lat": "dahak",
+   "ar": "يضحك",
+   "cat": "verb"
+  },
+  {
+   "lat": "es",
+   "ar": "يكون",
+   "cat": "verb"
+  },
+  {
+   "lat": "kalo",
+   "ar": "كبير",
+   "cat": "adj"
+  },
+  {
+   "lat": "sifi",
+   "ar": "صغير",
+   "cat": "adj"
+  },
+  {
+   "lat": "tawil",
+   "ar": "طويل",
+   "cat": "adj"
+  },
+  {
+   "lat": "qasir",
+   "ar": "قصير",
+   "cat": "adj"
+  },
+  {
+   "lat": "hilo",
+   "ar": "جميل",
+   "cat": "adj"
+  },
+  {
+   "lat": "qabih",
+   "ar": "قبيح",
+   "cat": "adj"
+  },
+  {
+   "lat": "gadid",
+   "ar": "جديد",
+   "cat": "adj"
+  },
+  {
+   "lat": "qadim",
+   "ar": "قديم",
+   "cat": "adj"
+  },
+  {
+   "lat": "said",
+   "ar": "سعيد",
+   "cat": "adj"
+  },
+  {
+   "lat": "hazin",
+   "ar": "حزين",
+   "cat": "adj"
+  },
+  {
+   "lat": "sari",
+   "ar": "سريع",
+   "cat": "adj"
+  },
+  {
+   "lat": "bati",
+   "ar": "بطيء",
+   "cat": "adj"
+  },
+  {
+   "lat": "har",
+   "ar": "حار",
+   "cat": "adj"
+  },
+  {
+   "lat": "barid",
+   "ar": "بارد",
+   "cat": "adj"
+  },
+  {
+   "lat": "nadi",
+   "ar": "نظيف",
+   "cat": "adj"
+  },
+  {
+   "lat": "wasakh",
+   "ar": "وسخ",
+   "cat": "adj"
+  },
+  {
+   "lat": "sahal",
+   "ar": "سهل",
+   "cat": "adj"
+  },
+  {
+   "lat": "saab",
+   "ar": "صعب",
+   "cat": "adj"
+  },
+  {
+   "lat": "qawi",
+   "ar": "قوي",
+   "cat": "adj"
+  },
+  {
+   "lat": "daif",
+   "ar": "ضعيف",
+   "cat": "adj"
+  },
+  {
+   "lat": "ketir",
+   "ar": "كثير",
+   "cat": "adj"
+  },
+  {
+   "lat": "qalil",
+   "ar": "قليل",
+   "cat": "adj"
+  },
+  {
+   "lat": "gid",
+   "ar": "جيد",
+   "cat": "adj"
+  },
+  {
+   "lat": "shifi",
+   "ar": "قليل / شوية",
+   "cat": "adj"
+  },
+  {
+   "lat": "hamra",
+   "ar": "أحمر",
+   "cat": "color"
+  },
+  {
+   "lat": "zarqa",
+   "ar": "أزرق",
+   "cat": "color"
+  },
+  {
+   "lat": "khadra",
+   "ar": "أخضر",
+   "cat": "color"
+  },
+  {
+   "lat": "safra",
+   "ar": "أصفر",
+   "cat": "color"
+  },
+  {
+   "lat": "bayda",
+   "ar": "أبيض",
+   "cat": "color"
+  },
+  {
+   "lat": "sawda",
+   "ar": "أسود",
+   "cat": "color"
+  },
+  {
+   "lat": "shams",
+   "ar": "شمس",
+   "cat": "nature"
+  },
+  {
+   "lat": "qamar",
+   "ar": "قمر",
+   "cat": "nature"
+  },
+  {
+   "lat": "nagam",
+   "ar": "نجم",
+   "cat": "nature"
+  },
+  {
+   "lat": "asma",
+   "ar": "سما",
+   "cat": "nature"
+  },
+  {
+   "lat": "matar",
+   "ar": "مطر",
+   "cat": "nature"
+  },
+  {
+   "lat": "rih",
+   "ar": "ريح",
+   "cat": "nature"
+  },
+  {
+   "lat": "bahr",
+   "ar": "بحر",
+   "cat": "nature"
+  },
+  {
+   "lat": "nahr",
+   "ar": "نهر",
+   "cat": "nature"
+  },
+  {
+   "lat": "shagar",
+   "ar": "شجرة",
+   "cat": "nature"
+  },
+  {
+   "lat": "zahra",
+   "ar": "زهرة",
+   "cat": "nature"
+  },
+  {
+   "lat": "arad",
+   "ar": "أرض",
+   "cat": "nature"
+  },
+  {
+   "lat": "bet",
+   "ar": "بيت",
+   "cat": "place"
+  },
+  {
+   "lat": "madras",
+   "ar": "مدرسة",
+   "cat": "place"
+  },
+  {
+   "lat": "masgid",
+   "ar": "مسجد",
+   "cat": "place"
+  },
+  {
+   "lat": "suq",
+   "ar": "سوق",
+   "cat": "place"
+  },
+  {
+   "lat": "shara",
+   "ar": "شارع",
+   "cat": "place"
+  },
+  {
+   "lat": "medina",
+   "ar": "مدينة",
+   "cat": "place"
+  },
+  {
+   "lat": "qarya",
+   "ar": "قرية",
+   "cat": "place"
+  },
+  {
+   "lat": "mahal",
+   "ar": "محل",
+   "cat": "place"
+  },
+  {
+   "lat": "shifa",
+   "ar": "مستشفى",
+   "cat": "place"
+  },
+  {
+   "lat": "matam",
+   "ar": "مطعم",
+   "cat": "place"
+  },
+  {
+   "lat": "bab",
+   "ar": "باب",
+   "cat": "thing"
+  },
+  {
+   "lat": "shobak",
+   "ar": "شباك",
+   "cat": "thing"
+  },
+  {
+   "lat": "kursi",
+   "ar": "كرسي",
+   "cat": "thing"
+  },
+  {
+   "lat": "tarabez",
+   "ar": "طرابيزة",
+   "cat": "thing"
+  },
+  {
+   "lat": "sarir",
+   "ar": "سرير",
+   "cat": "thing"
+  },
+  {
+   "lat": "ketab",
+   "ar": "كتاب",
+   "cat": "thing"
+  },
+  {
+   "lat": "qalam",
+   "ar": "قلم",
+   "cat": "thing"
+  },
+  {
+   "lat": "waraq",
+   "ar": "ورق",
+   "cat": "thing"
+  },
+  {
+   "lat": "telefon",
+   "ar": "تليفون",
+   "cat": "thing"
+  },
+  {
+   "lat": "araba",
+   "ar": "عربية",
+   "cat": "thing"
+  },
+  {
+   "lat": "flus",
+   "ar": "فلوس",
+   "cat": "thing"
+  },
+  {
+   "lat": "muftah",
+   "ar": "مفتاح",
+   "cat": "thing"
+  },
+  {
+   "lat": "shanta",
+   "ar": "شنطة",
+   "cat": "thing"
+  },
+  {
+   "lat": "gazma",
+   "ar": "جزمة",
+   "cat": "thing"
+  },
+  {
+   "lat": "hedom",
+   "ar": "هدوم",
+   "cat": "thing"
+  },
+  {
+   "lat": "kobaya",
+   "ar": "كوباية",
+   "cat": "thing"
+  },
+  {
+   "lat": "malqa",
+   "ar": "ملعقة",
+   "cat": "thing"
+  },
+  {
+   "lat": "tabaq",
+   "ar": "طبق",
+   "cat": "thing"
+  },
+  {
+   "lat": "khayt",
+   "ar": "خيط",
+   "cat": "thing"
+  },
+  {
+   "lat": "mismar",
+   "ar": "مسمار",
+   "cat": "thing"
+  },
+  {
+   "lat": "ras",
+   "ar": "راس",
+   "cat": "body"
+  },
+  {
+   "lat": "ain",
+   "ar": "عين",
+   "cat": "body"
+  },
+  {
+   "lat": "id",
+   "ar": "إيد",
+   "cat": "body"
+  },
+  {
+   "lat": "regl",
+   "ar": "رجل",
+   "cat": "body"
+  },
+  {
+   "lat": "qalb",
+   "ar": "قلب",
+   "cat": "body"
+  },
+  {
+   "lat": "wesh",
+   "ar": "وش",
+   "cat": "body"
+  },
+  {
+   "lat": "shaar",
+   "ar": "شعر",
+   "cat": "body"
+  },
+  {
+   "lat": "sen",
+   "ar": "سن",
+   "cat": "body"
+  },
+  {
+   "lat": "kalb",
+   "ar": "كلب",
+   "cat": "animal"
+  },
+  {
+   "lat": "qat",
+   "ar": "قطة",
+   "cat": "animal"
+  },
+  {
+   "lat": "hosan",
+   "ar": "حصان",
+   "cat": "animal"
+  },
+  {
+   "lat": "asfur",
+   "ar": "عصفور",
+   "cat": "animal"
+  },
+  {
+   "lat": "gamal",
+   "ar": "جمل",
+   "cat": "animal"
+  },
+  {
+   "lat": "baqara",
+   "ar": "بقرة",
+   "cat": "animal"
+  },
+  {
+   "lat": "dik",
+   "ar": "ديك",
+   "cat": "animal"
+  },
+  {
+   "lat": "namla",
+   "ar": "نملة",
+   "cat": "animal"
+  },
+  {
+   "lat": "tayara",
+   "ar": "طيارة",
+   "cat": "transport"
+  },
+  {
+   "lat": "qatar",
+   "ar": "قطر",
+   "cat": "transport"
+  },
+  {
+   "lat": "markab",
+   "ar": "مركب",
+   "cat": "transport"
+  },
+  {
+   "lat": "agala",
+   "ar": "عجلة",
+   "cat": "transport"
+  },
+  {
+   "lat": "hebo",
+   "ar": "حب",
+   "cat": "abstract"
+  },
+  {
+   "lat": "farah",
+   "ar": "فرح",
+   "cat": "abstract"
+  },
+  {
+   "lat": "khof",
+   "ar": "خوف",
+   "cat": "abstract"
+  },
+  {
+   "lat": "amalo",
+   "ar": "أمل",
+   "cat": "abstract"
+  },
+  {
+   "lat": "rai",
+   "ar": "رأي",
+   "cat": "abstract"
+  },
+  {
+   "lat": "sual",
+   "ar": "سؤال",
+   "cat": "abstract"
+  },
+  {
+   "lat": "gawaba",
+   "ar": "جواب",
+   "cat": "abstract"
+  },
+  {
+   "lat": "qesa",
+   "ar": "قصة",
+   "cat": "abstract"
+  },
+  {
+   "lat": "hekaya",
+   "ar": "حكاية",
+   "cat": "abstract"
+  },
+  {
+   "lat": "sabab",
+   "ar": "سبب",
+   "cat": "abstract"
+  },
+  {
+   "lat": "qudra",
+   "ar": "قدرة",
+   "cat": "abstract"
+  },
+  {
+   "lat": "de",
+   "ar": "بتاع (ملكية)",
+   "cat": "gram"
+  },
+  {
+   "lat": "he",
+   "ar": "أداة سؤال",
+   "cat": "gram"
+  },
+  {
+   "lat": "sha",
+   "ar": "أداة الماضي",
+   "cat": "gram"
+  },
+  {
+   "lat": "bo",
+   "ar": "أداة المستقبل",
+   "cat": "gram"
+  },
+  {
+   "lat": "ya",
+   "ar": "أداة الاستمرار",
+   "cat": "gram"
+  },
+  {
+   "lat": "ba",
+   "ar": "من (في المقارنة)",
+   "cat": "gram"
+  }
+ ],
+ "phrases": [
+  {
+   "lat": "salo!",
+   "ar": "أهلاً!",
+   "say": "سالو"
+  },
+  {
+   "lat": "suba!",
+   "ar": "صباح الخير!",
+   "say": "سوبا"
+  },
+  {
+   "lat": "noha!",
+   "ar": "مساء الخير!",
+   "say": "نوها"
+  },
+  {
+   "lat": "ki tu?",
+   "ar": "إزيك؟ (كيف أنت؟)",
+   "say": "كي تو"
+  },
+  {
+   "lat": "mi gid, shukra",
+   "ar": "أنا بخير، شكراً",
+   "say": "مي جيد شوكرا"
+  },
+  {
+   "lat": "isem de tu ka?",
+   "ar": "اسمك إيه؟",
+   "say": "إسيم دي تو كا"
+  },
+  {
+   "lat": "isem de mi Mohamed",
+   "ar": "اسمي محمد",
+   "say": "إسيم دي مي موهاميد"
+  },
+  {
+   "lat": "he tu kalam Kalish?",
+   "ar": "هل تتكلم كالِش؟",
+   "say": "هي تو كالام كاليش"
+  },
+  {
+   "lat": "mi kalam shifi Kalish",
+   "ar": "أتكلم كالِش شوية",
+   "say": "مي كالام شيفي كاليش"
+  },
+  {
+   "lat": "mi la faham",
+   "ar": "أنا مش فاهم",
+   "say": "مي لا فاهام"
+  },
+  {
+   "lat": "ko bet de tu?",
+   "ar": "بيتك فين؟",
+   "say": "كو بيت دي تو"
+  },
+  {
+   "lat": "mi rida maya",
+   "ar": "عايز مية",
+   "say": "مي ريدا مايا"
+  },
+  {
+   "lat": "mi rida akal",
+   "ar": "عايز أكل",
+   "say": "مي ريدا أكال"
+  },
+  {
+   "lat": "ko matam gid?",
+   "ar": "فين مطعم كويس؟",
+   "say": "كو ماتام جيد"
+  },
+  {
+   "lat": "ka saha halia?",
+   "ar": "الساعة كام دلوقتي؟",
+   "say": "كا ساها هاليا"
+  },
+  {
+   "lat": "saha kan",
+   "ar": "الساعة خمسة",
+   "say": "ساها كان"
+  },
+  {
+   "lat": "mi bo sara ghadan",
+   "ar": "هروح بكرة",
+   "say": "مي بو سارا غادان"
+  },
+  {
+   "lat": "mi sha sara ams",
+   "ar": "رحت امبارح",
+   "say": "مي شا سارا أمس"
+  },
+  {
+   "lat": "mi heba tu",
+   "ar": "بحبك",
+   "say": "مي هيبا تو"
+  },
+  {
+   "lat": "sa hilo ketir",
+   "ar": "ده جميل جداً",
+   "say": "سا هيلو كيتير"
+  },
+  {
+   "lat": "mi haga sa",
+   "ar": "محتاج ده",
+   "say": "مي هاجا سا"
+  },
+  {
+   "lat": "ka sa?",
+   "ar": "إيه ده؟",
+   "say": "كا سا"
+  },
+  {
+   "lat": "sa es bet de mi",
+   "ar": "ده بيتي",
+   "say": "سا أس بيت دي مي"
+  },
+  {
+   "lat": "mi la aref",
+   "ar": "معرفش",
+   "say": "مي لا أريف"
+  },
+  {
+   "lat": "barkan, ata maya",
+   "ar": "لو سمحت، إديني مية",
+   "say": "باركان أتا مايا"
+  },
+  {
+   "lat": "mi bo dafa",
+   "ar": "أنا هدفع",
+   "say": "مي بو دافا"
+  },
+  {
+   "lat": "tu sara ko?",
+   "ar": "رايح فين؟",
+   "say": "تو سارا كو"
+  },
+  {
+   "lat": "bada!",
+   "ar": "يلا نبدأ!",
+   "say": "بادا"
+  },
+  {
+   "lat": "sabar shifi",
+   "ar": "استنى شوية",
+   "say": "سابار شيفي"
+  },
+  {
+   "lat": "wede, salo!",
+   "ar": "باي، سلام!",
+   "say": "ويدي سالو"
+  }
+ ],
+ "cats": {
+  "core": 23,
+  "greet": 9,
+  "num": 13,
+  "family": 12,
+  "verb": 41,
+  "food": 19,
+  "nature": 12,
+  "time": 25,
+  "adj": 24,
+  "color": 6,
+  "place": 10,
+  "thing": 20,
+  "body": 8,
+  "animal": 8,
+  "transport": 4,
+  "abstract": 11,
+  "gram": 6
+ }
+};</script>
+<script>/* Kalish site logic */
+(function(){
+  var D = window.KALISH;
+  var NAME = D.name_ar, NAMEL = D.name_lat;
+
+  /* ---------- script helpers ---------- */
+  var TOKENS = D.letters.map(function(l){return l.lat;}).sort(function(a,b){return b.length-a.length;});
+  var SVGS = {};
+  D.letters.forEach(function(l){ SVGS[l.lat] = l.svg; });
+
+  function tokenize(word){
+    var out=[], i=0, w=String(word||"").toLowerCase().replace(/[^a-z]/g,"");
+    while(i<w.length){
+      var hit=null;
+      for(var k=0;k<TOKENS.length;k++){ if(w.indexOf(TOKENS[k],i)===i){hit=TOKENS[k];break;} }
+      if(!hit){ i++; continue; }
+      out.push(hit); i+=hit.length;
+    }
+    return out;
+  }
+  function glyphs(word, cls){
+    var toks=tokenize(word);
+    if(!toks.length) return "";
+    var html='<span class="word '+(cls||"")+'" dir="rtl">';
+    for(var i=toks.length-1;i>=0;i--) html += SVGS[toks[i]];
+    return html+"</span>";
+  }
+  function sentence(text, cls){
+    var words=String(text||"").split(/\s+/).filter(Boolean), out=[];
+    for(var i=words.length-1;i>=0;i--) out.push(glyphs(words[i],cls));
+    return '<span class="sentence" dir="rtl">'+out.join(" ")+"</span>";
+  }
+
+  /* ---------- Arabic -> Kalish letters ---------- */
+  var AR2LAT = {
+    "ا":"a","أ":"a","إ":"i","آ":"a","ب":"b","ت":"t","ث":"th","ج":"g","ح":"h","خ":"kh",
+    "د":"d","ذ":"z","ر":"r","ز":"z","س":"s","ش":"sh","ص":"s","ض":"d","ط":"t","ظ":"z",
+    "ع":"a","غ":"gh","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w",
+    "ي":"y","ى":"a","ة":"a","ء":"a","ؤ":"u","ئ":"i","پ":"b","ڤ":"f","چ":"sh","ژ":"z","گ":"g",
+    "َ":"a","ً":"an","ُ":"u","ٌ":"un","ِ":"i","ٍ":"in","ْ":"","ّ":"","ـ":""
+  };
+  var VOWELS = {"a":1,"e":1,"i":1,"o":1,"u":1};
+  function arToLatin(text){
+    var src = String(text||"").replace(/[\u064B-\u0652]/g, function(m){ return m; });
+    var seq = [];
+    for(var i=0;i<src.length;i++){
+      var ch = src[i];
+      if(ch === "ل" && (src[i+1] === "ا")){ seq.push("l","a"); i++; continue; }
+      if(AR2LAT[ch] !== undefined){
+        var lat = AR2LAT[ch];
+        if(ch === "و" || ch === "ي"){
+          var prev = src[i-1]||"", next = src[i+1]||"";
+          var prevC = prev && !VOWELS[AR2LAT[prev]] && AR2LAT[prev];
+          if(ch === "و" && prevC && (!next || !AR2LAT[next] || !VOWELS[AR2LAT[next]])) lat = "u";
+          if(ch === "ي" && prevC && (!next || !AR2LAT[next] || !VOWELS[AR2LAT[next]])) lat = "i";
+        }
+        seq.push(lat);
+      } else if(/[A-Za-z]/.test(ch)){
+        seq.push(ch.toLowerCase());
+      } else if(/\s/.test(ch)){
+        seq.push(" ");
+      }
+    }
+    var out=[];
+    for(var j=0;j<seq.length;j++){
+      var c = seq[j];
+      if(c === " "){ out.push(" "); continue; }
+      var prevOut = out.length ? out[out.length-1] : null;
+      if(prevOut && prevOut.length && !VOWELS[prevOut[prevOut.length-1]] &&
+         c.length === 1 && !VOWELS[c] && c !== "w" && c !== "y" && prevOut[prevOut.length-1] !== " "){
+        out.push("a");
+      }
+      out.push(c);
+    }
+    return out.join("").replace(/\s+/g," ").trim();
+  }
+
+  /* ---------- speech ---------- */
+  function speak(text){
+    if(!("speechSynthesis" in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-EG"; u.rate = .85;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+
+  /* ---------- static grammar examples ---------- */
+  function renderExamples(){
+    var nodes = document.querySelectorAll("[data-lat]");
+    Array.prototype.forEach.call(nodes, function(n){
+      if(n.dataset.done) return;
+      n.dataset.done = "1";
+      n.innerHTML = '<div class="scr">'+sentence(n.dataset.lat)+'</div>'+
+        '<div class="lat mono">'+n.dataset.lat+'</div>'+
+        '<div class="ar">'+(n.dataset.ar||"")+'</div>';
+    });
+  }
+
+  /* ---------- pages ---------- */
+  var CATS = {core:"أساسيات",greet:"تحيات",num:"أرقام",family:"عيلة",verb:"أفعال",food:"أكل",
+    nature:"طبيعة",time:"وقت",adj:"صفات",color:"ألوان",place:"أماكن",thing:"حاجات",
+    body:"جسم",animal:"حيوانات",transport:"مواصلات",abstract:"معاني",gram:"أدوات"};
+
+  function renderAlphabet(){
+    var box = document.getElementById("alphabetGrid");
+    if(!box || box.dataset.done) return;
+    box.innerHTML = D.letters.map(function(l){
+      return '<div class="lg">'+
+        '<div class="big">'+l.svg+'</div>'+
+        '<div class="nm">'+l.lat+'</div>'+
+        '<div class="sd">'+l.sound+'</div>'+
+        '<div class="ex"><div class="w">'+glyphs(l.example.lat)+'</div>'+
+        '<b dir="ltr">'+l.example.lat+'</b> · '+l.example.ar+'</div>'+
+        '<button class="icon" data-say="'+l.example.ar.replace(/"/g,"")+'" style="margin-top:6px">🔊 اسمع</button>'+
+      '</div>';
+    }).join("");
+    box.dataset.done = "1";
+  }
+
+  function renderLexicon(){
+    var list = document.getElementById("lexList");
+    var chips = document.getElementById("lexChips");
+    var input = document.getElementById("lexSearch");
+    var count = document.getElementById("lexCount");
+    if(!list) return;
+    var cat = "all";
+    var cats = Object.keys(D.cats).sort(function(a,b){ return D.cats[b]-D.cats[a]; });
+    if(chips && !chips.dataset.done){
+      chips.innerHTML = '<button class="on" data-cat="all">الكل ('+D.lex.length+')</button>' +
+        cats.map(function(c){ return '<button data-cat="'+c+'">'+(CATS[c]||c)+' ('+D.cats[c]+')</button>'; }).join("");
+      chips.dataset.done = "1";
+      chips.addEventListener("click", function(e){
+        var b = e.target.closest("button[data-cat]"); if(!b) return;
+        cat = b.dataset.cat;
+        Array.prototype.forEach.call(chips.children, function(x){ x.classList.toggle("on", x === b); });
+        paint();
+      });
+    }
+    function paint(){
+      var q = (input && input.value || "").trim().toLowerCase();
+      var rows = D.lex.filter(function(w){
+        if(cat !== "all" && w.cat !== cat) return false;
+        if(!q) return true;
+        return w.lat.indexOf(q) > -1 || w.ar.indexOf(q) > -1;
+      });
+      if(count) count.textContent = rows.length + " كلمة";
+      list.innerHTML = rows.length ? rows.map(function(w){
+        return '<div class="lexrow">'+
+          '<span class="scr">'+glyphs(w.lat)+'</span>'+
+          '<span class="lt">'+w.lat+'</span>'+
+          '<span class="ar">'+w.ar+'<span class="cat"> · '+(CATS[w.cat]||w.cat)+'</span></span>'+
+          '<button class="icon" data-say="'+w.ar.replace(/"/g,"")+'">🔊</button>'+
+        '</div>';
+      }).join("") : '<div class="card">مفيش نتائج. جرّب كلمة تانية.</div>';
+    }
+    if(input && !input.dataset.done){
+      input.dataset.done = "1";
+      input.addEventListener("input", paint);
+    }
+    paint();
+  }
+
+  function renderPhrases(){
+    var box = document.getElementById("phraseList");
+    if(!box || box.dataset.done) return;
+    box.innerHTML = D.phrases.map(function(p, i){
+      return '<div class="ph">'+
+        '<div class="scr">'+sentence(p.lat)+'</div>'+
+        '<div class="lat">'+p.lat+'</div>'+
+        '<div class="ar">'+p.ar+'</div>'+
+        '<div class="say">نطق: '+p.say+'</div>'+
+        '<div class="tools"><button class="icon" data-say="'+p.say.replace(/"/g,"")+'">🔊 اسمع</button>'+
+        '<span class="pill">#'+(i+1)+'</span></div>'+
+      '</div>';
+    }).join("");
+    box.dataset.done = "1";
+  }
+
+  function wireWriter(){
+    var input = document.getElementById("writerInput");
+    var out = document.getElementById("writerOut");
+    var latOut = document.getElementById("writerLatin");
+    if(!input || input.dataset.done) return;
+    input.dataset.done = "1";
+    function paint(){
+      var raw = input.value.trim();
+      if(!raw){ out.innerHTML = '<span class="empty">اكتب اسمك هنا…</span>'; latOut.textContent = ""; return; }
+      var lat = /[\u0600-\u06FF]/.test(raw) ? arToLatin(raw) : raw.toLowerCase();
+      latOut.textContent = lat;
+      out.innerHTML = sentence(lat) || '<span class="empty">مفيش حروف مفهومة</span>';
+    }
+    input.addEventListener("input", paint);
+    var ex = document.querySelectorAll("[data-example]");
+    Array.prototype.forEach.call(ex, function(b){
+      b.addEventListener("click", function(){ input.value = b.dataset.example; paint(); });
+    });
+    paint();
+  }
+
+  /* ---------- router ---------- */
+  var PAGES = ["home","alphabet","grammar","lexicon","phrases","writer","about"];
+  function route(){
+    var id = (location.hash || "#home").replace(/^#\/?/, "") || "home";
+    if(PAGES.indexOf(id) < 0) id = "home";
+    PAGES.forEach(function(p){
+      var s = document.getElementById("page-" + p);
+      if(s) s.classList.toggle("on", p === id);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("nav.tabs a"), function(a){
+      a.classList.toggle("on", a.getAttribute("href") === "#" + id);
+    });
+    if(id === "alphabet") renderAlphabet();
+    if(id === "lexicon") renderLexicon();
+    if(id === "phrases") renderPhrases();
+    if(id === "writer") wireWriter();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  document.addEventListener("click", function(e){
+    var s = e.target.closest("[data-say]");
+    if(s){ speak(s.dataset.say); }
+  });
+
+  document.addEventListener("DOMContentLoaded", function(){
+    document.getElementById("brandName").textContent = NAME;
+    document.getElementById("brandLatin").textContent = NAMEL;
+    document.getElementById("heroWord").innerHTML = glyphs("kalish");
+    document.getElementById("footName").textContent = NAME + " · " + NAMEL;
+    var st = document.getElementById("statWords");
+    if(st) st.textContent = D.lex.length;
+    renderExamples();
+    route();
+  });
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>

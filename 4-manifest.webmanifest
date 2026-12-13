@@ -1,0 +1,19 @@
+{
+  "name": "كالِش — Kalish",
+  "short_name": "كالِش",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071e17",
+  "theme_color": "#071e17",
+  "description": "لغة كالِش: ٢٥ حرف، قواعد في صفحة، وأكثر من ٢٥٠ كلمة.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
